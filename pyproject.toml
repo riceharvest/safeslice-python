@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "safeslice"
+version = "0.1.0"
+description = "Official Python SDK and LangChain/LlamaIndex/agent adapters for SafeSlice (vitalfew.dev) — verbatim context slicing, cross-encoder reranking, and prompt-injection firewall."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "vitalfew.dev", email = "myappleiddarimaan@gmail.com" },
+]
+keywords = [
+  "safeslice",
+  "vitalfew",
+  "rerank",
+  "context-compression",
+  "prompt-injection",
+  "firewall",
+  "rag",
+  "langchain",
+  "llamaindex",
+  "mcp",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security",
+]
+dependencies = [
+  "httpx>=0.25.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.2.0"]
+llamaindex = ["llama-index-core>=0.10.0"]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Homepage = "https://vitalfew.dev"
+Documentation = "https://api.vitalfew.dev/llms.txt"
+Benchmarks = "https://api.vitalfew.dev/benchmarks.md"
+Repository = "https://github.com/riceharvest/safeslice-python"
+Issues = "https://github.com/riceharvest/safeslice-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/safeslice"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
