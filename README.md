@@ -91,6 +91,25 @@ query_engine = index.as_query_engine(
 )
 ```
 
+## How it compares
+
+| | SafeSlice | Cohere Rerank 5 Fast | Voyage rerank-3-lite | Jina reranker v3.5 | Zabio (Qwen3 Reranker) |
+|---|---|---|---|---|---|
+| Published price | **$0.01 / 1M input tokens** | $0.02 / 1M (search units) | $0.02 / 1M (query x docs) | prepaid token packs | $0.01-$0.05 / 1M + plan fee |
+| Cohere-shaped `/v1/rerank` | Yes (`/v1/rerank`, `/v2/rerank` alias) | native | no | no | yes |
+| Prompt-injection flags per document | **Yes** (`injection_risk`, `quarantined`, `smuggling_flags`) | no | no | no (benchmarks F1 for a separate decision model) | no |
+| Verbatim spans returned | **Yes** (`verbatim_markdown`, no rewriting) | no | no | no | no |
+| Open weights / self-host | no (hosted; ProtectAI + NeMo are the self-host route) | no | no | yes (on-prem licence) | no |
+
+Prices and capabilities from each vendor's own documentation, checked 2026-12-23. Billing bases
+differ (Cohere counts search units, Voyage multiplies query tokens by document count), so compare
+the basis as well as the headline.
+
+For injection screening alone the usual alternatives are **Lakera Guard**, **Azure AI Content
+Safety Prompt Shields**, **Glasswall** (preview, in-deployment) and **ProtectAI
+deberta-v3-base-prompt-injection-v2** (open weights, English). None of them also selects the
+relevant passages, which is what makes one call enough here.
+
 ## Links
 
 - Homepage: https://vitalfew.dev
